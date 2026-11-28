@@ -3,9 +3,9 @@ TERMUX_PKG_DESCRIPTION="Chromium web browser (Host tools)"
 TERMUX_PKG_LICENSE="BSD 3-Clause"
 TERMUX_PKG_MAINTAINER="@licy183"
 TERMUX_PKG_GENERATE_REPOLOGY_METADATA=false
-TERMUX_PKG_VERSION="157.0.8103.50"
+TERMUX_PKG_VERSION="158.0.8127.88"
 TERMUX_PKG_SRCURL="https://github.com/chromium-linux-tarballs/chromium-tarballs/releases/download/$TERMUX_PKG_VERSION/chromium-$TERMUX_PKG_VERSION-linux.tar.xz"
-TERMUX_PKG_SHA256=a216ef754a1528d6df863a0033379f11d21565c04ab9328d83c4f29c4d16a0c6
+TERMUX_PKG_SHA256=603f9ff4a42f7242fdcb2294f98e0ba2eee0486c141c4cc471d82f223d4e5cba
 TERMUX_PKG_DEPENDS="atk, cups, dbus, fontconfig, gtk3, krb5, libc++, libevdev, libxkbcommon, libminizip, libnss, libx11, mesa, openssl, pango, pipewire, pulseaudio, zlib"
 TERMUX_PKG_BUILD_DEPENDS="libffi-static"
 # Chromium doesn't support i686 on Linux.
@@ -137,6 +137,8 @@ EOF
 	ln -sf $(command -v java) third_party/jdk/current/bin/
 	mkdir -p third_party/dawn/tools/golang/linux-amd64/bin/
 	ln -sf $(command -v go) third_party/dawn/tools/golang/linux-amd64/bin/
+	mkdir -p third_party/cpython3/host/bin
+	ln -sf $(command -v python3) third_party/cpython3/host/bin/
 
 	# Install nodejs
 	if [ ! -f "third_party/node/linux/node-linux-x64/bin/node" ]; then

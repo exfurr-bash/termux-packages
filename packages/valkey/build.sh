@@ -2,9 +2,9 @@ TERMUX_PKG_HOMEPAGE=https://valkey.io/
 TERMUX_PKG_DESCRIPTION="In-memory data structure store used as a database, cache and message broker"
 TERMUX_PKG_LICENSE="BSD 3-Clause"
 TERMUX_PKG_MAINTAINER="@termux"
-TERMUX_PKG_VERSION="9.1.3"
+TERMUX_PKG_VERSION="9.2.1"
 TERMUX_PKG_SRCURL="https://github.com/valkey-io/valkey/archive/refs/tags/${TERMUX_PKG_VERSION}.tar.gz"
-TERMUX_PKG_SHA256=184e34ed2d9b51879b682b5b15205e2b9d677c60280e3cb453be8f520d04e293
+TERMUX_PKG_SHA256=fec5d34ac6f5c7f35cddcaae368734d8a789f1af2f7c29853e790f093d848d71
 TERMUX_PKG_AUTO_UPDATE=true
 TERMUX_PKG_DEPENDS="libandroid-execinfo, libandroid-glob"
 TERMUX_PKG_CONFFILES="etc/valkey.conf"
@@ -17,7 +17,7 @@ TERMUX_PKG_EXTRA_CONFIGURE_ARGS="
 "
 
 termux_step_pre_configure() {
-	CPPFLAGS+=" -DHAVE_BACKTRACE"
+	CPPFLAGS+=" -DHAVE_BACKTRACE -DHAVE_EXECINFO"
 	CFLAGS+=" $CPPFLAGS"
 	LDFLAGS+=" -landroid-execinfo -landroid-glob"
 
